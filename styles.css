@@ -76,3 +76,17 @@ html body .interview.reveal,
 html body .gallery-item.reveal{
   opacity:1;visibility:visible;transform:none;filter:none;
 }
+
+/* Unified YouTube interview feature — keeps the landing compact. */
+.interview-feature{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:stretch;min-height:340px;background:#191a1e;border:1px solid var(--line);overflow:hidden;transition:border-color .3s var(--ease),background .3s var(--ease)}
+.interview-feature:hover,.interview-feature:focus-visible{border-color:var(--gold);background:#202024}
+.interview-feature-photo{height:100%;min-height:340px;overflow:hidden;position:relative}
+.interview-feature-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 60%,#12131655)}
+.interview-feature-photo img{object-fit:cover;object-position:center 38%;transform:none!important}
+.interview-feature-copy{padding:clamp(26px,4vw,58px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.interview-feature-copy>span:first-child{font-size:11px;letter-spacing:.18em;color:var(--gold);font-weight:700}
+.interview-feature-copy strong{display:block;font-size:clamp(27px,3.3vw,47px);line-height:1.13;letter-spacing:-.05em;margin:20px 0 12px}
+.interview-feature-copy p{color:var(--muted);font-size:15px;line-height:1.7;margin:0 0 28px}
+.interview-feature-link{display:inline-flex;align-items:center;gap:30px;border-bottom:1px solid var(--gold);padding-bottom:12px;font-size:14px;font-weight:650}
+.interview-feature-link b{color:var(--gold);font-size:23px;font-weight:400}
+@media(max-width:650px){.interview-feature{grid-template-columns:1fr}.interview-feature-photo{min-height:0;height:230px}.interview-feature-copy{padding:24px}.interview-feature-copy strong{font-size:29px;margin:14px 0}.interview-feature-copy p{font-size:14px;margin-bottom:20px}}

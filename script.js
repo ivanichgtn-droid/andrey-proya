@@ -59,3 +59,9 @@ $('#share').addEventListener('click',async()=>{try{if(navigator.share)await navi
 const photos=[2,3,5,6,7,8],captions=['Музыка','За кадром','События','Творчество','Живи. Люби. Твори.','Люди и истории'];let photoIndex=0;const modal=$('#lightbox');function showPhoto(idx){photoIndex=(idx+photos.length)%photos.length;$('#lightboxImg').src=`assets/photo-${photos[photoIndex]}.webp`;$('#lightboxImg').alt=captions[photoIndex];$('#lightboxCaption').textContent=`${photoIndex+1} / ${photos.length} — ${captions[photoIndex]}`;}$$('.gallery-item').forEach(b=>b.addEventListener('click',()=>{showPhoto(photos.indexOf(Number(b.dataset.image)));modal.showModal()}));$('#closeLightbox').addEventListener('click',()=>modal.close());$('#prevImage').addEventListener('click',()=>showPhoto(photoIndex-1));$('#nextImage').addEventListener('click',()=>showPhoto(photoIndex+1));modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});document.addEventListener('keydown',e=>{if(!modal.open)return;if(e.key==='ArrowRight')showPhoto(photoIndex+1);if(e.key==='ArrowLeft')showPhoto(photoIndex-1)});
 
 let touchStartX=0;modal.addEventListener('touchstart',e=>{touchStartX=e.changedTouches[0].screenX},{passive:true});modal.addEventListener('touchend',e=>{const distance=e.changedTouches[0].screenX-touchStartX;if(Math.abs(distance)>55)showPhoto(photoIndex+(distance<0?1:-1))},{passive:true});
+
+// Only one song plays at a time.
+const musicTracks = [...document.querySelectorAll('#music audio')];
+musicTracks.forEach(track => track.addEventListener('play', () => {
+  musicTracks.forEach(other => { if (other !== track) other.pause(); });
+}));

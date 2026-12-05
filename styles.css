@@ -90,3 +90,11 @@ html body .gallery-item.reveal{
 .interview-feature-link{display:inline-flex;align-items:center;gap:30px;border-bottom:1px solid var(--gold);padding-bottom:12px;font-size:14px;font-weight:650}
 .interview-feature-link b{color:var(--gold);font-size:23px;font-weight:400}
 @media(max-width:650px){.interview-feature{grid-template-columns:1fr}.interview-feature-photo{min-height:0;height:230px}.interview-feature-copy{padding:24px}.interview-feature-copy strong{font-size:29px;margin:14px 0}.interview-feature-copy p{font-size:14px;margin-bottom:20px}}
+
+/* Music catalog */
+.track-list{display:grid;gap:0;margin-bottom:24px;min-width:0}
+.track{padding:14px 0;border-bottom:1px solid var(--line);min-width:0}
+.track-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px}
+.track-title strong{font-size:clamp(14px,2vw,18px);font-weight:600}
+.track-title small{color:var(--muted);font-variant-numeric:tabular-nums;flex:none}
+.track audio{display:block;width:100%;height:36px;color-scheme:dark}
